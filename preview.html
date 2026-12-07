@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🎂 Vista Previa - Pizarra Nicole</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            margin: 0;
+        }
+        .preview-card {
+            background: white;
+            padding: 3rem;
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+            text-align: center;
+            max-width: 500px;
+        }
+        h1 {
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            font-size: 2rem;
+            margin-bottom: 1rem;
+        }
+        .cn-name {
+            font-size: 3rem;
+            display: block;
+            margin: 1rem 0;
+            color: #667eea;
+        }
+        .emoji {
+            font-size: 3rem;
+            margin: 0 0.5rem;
+            display: inline-block;
+            animation: bounce 1s infinite;
+        }
+        @keyframes bounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+        .btn {
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: white;
+            padding: 1rem 2rem;
+            border: none;
+            border-radius: 10px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            cursor: pointer;
+            margin: 1rem 0;
+            text-decoration: none;
+            display: inline-block;
+            transition: transform 0.2s;
+        }
+        .btn:hover {
+            transform: translateY(-2px);
+        }
+        .features {
+            text-align: left;
+            background: #f8f9fa;
+            padding: 1.5rem;
+            border-radius: 10px;
+            margin: 1.5rem 0;
+        }
+        .features li {
+            margin: 0.5rem 0;
+            list-style: none;
+        }
+        .features li:before {
+            content: "✅ ";
+        }
+        .note {
+            background: #fff3cd;
+            padding: 1rem;
+            border-radius: 8px;
+            margin: 1rem 0;
+            border-left: 4px solid #ffc107;
+        }
+    </style>
+</head>
+<body>
+    <div class="preview-card">
+        <h1>
+            <span class="cn-name">万若宁</span>
+            ¡Feliz Cumpleaños Nicole!
+        </h1>
+        
+        <div>
+            <span class="emoji">🎈</span>
+            <span class="emoji">🎁</span>
+            <span class="emoji">🎊</span>
+            <span class="emoji">🥳</span>
+            <span class="emoji">🍰</span>
+        </div>
+        
+        <p style="color: #666; margin: 1.5rem 0;">
+            Tu pizarra colaborativa está lista para usarse
+        </p>
+        
+        <div class="features">
+            <strong>Características incluidas:</strong>
+            <ul style="padding-left: 0;">
+                <li>Dibujo colaborativo en tiempo real</li>
+                <li>Mensajes de texto tipo post-it</li>
+                <li>8 colores + selector personalizado</li>
+                <li>Pincel, lápiz y borrador</li>
+                <li>Cursores de otros usuarios</li>
+                <li>Responsive para móviles</li>
+            </ul>
+        </div>
+        
+        <a href="index.html" class="btn">🎨 Abrir Pizarra</a>
+        
+        <div class="note">
+            <strong>📝 Nota:</strong> Esta es una vista previa local. 
+            Para que tus amigos se conecten, necesitas subir la app a 
+            GitHub Pages y compartir el ID de la sala.
+        </div>
+        
+        <p style="font-size: 0.9rem; color: #999;">
+            Hecho con ❤️ para Nicole Rossana Vargas Caero
+        </p>
+    </div>
+    
+    <script>
+        // Redirigir automáticamente después de 2 segundos
+        setTimeout(() => {
+            window.location.href = 'index.html';
+        }, 3000);
+    </script>
+</body>
+</html>
