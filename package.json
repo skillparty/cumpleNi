@@ -1,0 +1,19 @@
+{
+  "name": "cumpleNi",
+  "version": "1.0.0",
+  "description": "🎂 Pizarra colaborativa para el cumpleaños de Nicole (万若宁)",
+  "main": "app.js",
+  "scripts": {
+    "start": "python3 -m http.server 8000",
+    "serve": "npx http-server -p 8000"
+  },
+  "keywords": [
+    "cumpleaños",
+    "pizarra",
+    "colaborativo",
+    "nicole",
+    "万若宁"
+  ],
+  "author": "alejandrorollano",
+  "license": "MIT"
+}
