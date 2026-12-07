@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>¡Feliz Cumpleaños Nicole! 🎉 - 万若宁</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- Pantalla de bienvenida -->
+    <div id="welcome-screen" class="screen active">
+        <div class="welcome-content">
+            <h1 class="birthday-title">
+                <span class="cn-name">万若宁</span>
+                <span class="es-name">Nicole Rossana</span>
+            </h1>
+            <p class="subtitle">¡Deja tu mensaje de cumpleaños! 🎂</p>
+            
+            <div class="connection-panel">
+                <div class="panel-section">
+                    <h3>🎨 Crear nueva pizarra</h3>
+                    <p>Sé el primero en entrar y crea una sala para tus amigos</p>
+                    <button id="create-room-btn" class="btn btn-primary">
+                        Crear Pizarra de Cumpleaños
+                    </button>
+                </div>
+                
+                <div class="panel-divider">
+                    <span>o</span>
+                </div>
+                
+                <div class="panel-section">
+                    <h3>🔗 Unirse a una pizarra existente</h3>
+                    <p>Ingresa el ID de la sala que te compartieron</p>
+                    <div class="join-form">
+                        <input 
+                            type="text" 
+                            id="room-id-input" 
+                            placeholder="Ej: cumple-nicole-2025"
+                            maxlength="50"
+                        >
+                        <button id="join-room-btn" class="btn btn-secondary">
+                            Unirme
+                        </button>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="decorations">
+                <span class="emoji">🎈</span>
+                <span class="emoji">🎁</span>
+                <span class="emoji">🎊</span>
+                <span class="emoji">🥳</span>
+                <span class="emoji">🍰</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- Pantalla de la pizarra -->
+    <div id="canvas-screen" class="screen">
+        <!-- Header con info de la sala -->
+        <header class="canvas-header">
+            <div class="room-info">
+                <span class="room-title">🎂 Pizarra de 万若宁</span>
+                <span id="room-id-display" class="room-id"></span>
+                <button id="copy-room-id" class="btn-icon" title="Copiar ID de sala">
+                    📋
+                </button>
+            </div>
+            <div class="user-count">
+                <span id="users-online">👤 1</span>
+            </div>
+            <button id="leave-room-btn" class="btn btn-small">
+                Salir
+            </button>
+        </header>
+
+        <!-- Toolbar de herramientas -->
+        <div class="toolbar">
+            <div class="tool-group">
+                <button class="tool-btn active" data-tool="brush" title="Pincel">
+                    🖌️
+                </button>
+                <button class="tool-btn" data-tool="pen" title="Lápiz">
+                    ✏️
+                </button>
+                <button class="tool-btn" data-tool="eraser" title="Borrador">
+                    🧽
+                </button>
+            </div>
+            
+            <div class="tool-group">
+                <label class="color-picker-label" title="Color">
+                    <input type="color" id="color-picker" value="#ff6b6b">
+                    <span class="color-preview" id="color-preview"></span>
+                </label>
+                <div class="preset-colors">
+                    <button class="color-btn" data-color="#ff6b6b"></button>
+                    <button class="color-btn" data-color="#feca57"></button>
+                    <button class="color-btn" data-color="#48dbfb"></button>
+                    <button class="color-btn" data-color="#ff9ff3"></button>
+                    <button class="color-btn" data-color="#54a0ff"></button>
+                    <button class="color-btn" data-color="#5f27cd"></button>
+                    <button class="color-btn" data-color="#00d2d3"></button>
+                    <button class="color-btn" data-color="#1dd1a1"></button>
+                </div>
+            </div>
+            
+            <div class="tool-group">
+                <label class="slider-label">
+                    <span>Grosor:</span>
+                    <input type="range" id="brush-size" min="1" max="50" value="5">
+                    <span id="brush-size-value">5</span>
+                </label>
+            </div>
+            
+            <div class="tool-group">
+                <button id="add-text-btn" class="tool-btn text-tool" title="Agregar texto">
+                    📝 Texto
+                </button>
+                <button id="clear-canvas-btn" class="tool-btn danger" title="Limpiar todo">
+                    🗑️
+                </button>
+            </div>
+        </div>
+
+        <!-- Canvas principal -->
+        <div class="canvas-container">
+            <canvas id="main-canvas"></canvas>
+            <div id="cursors-container"></div>
+        </div>
+
+        <!-- Mensaje especial -->
+        <div class="birthday-message">
+            <span>¡Feliz Cumpleaños, Nicole! 生日快乐！🎉</span>
+        </div>
+    </div>
+
+    <!-- Modal para agregar texto -->
+    <div id="text-modal" class="modal hidden">
+        <div class="modal-content">
+            <h3>Agregar Mensaje</h3>
+            <textarea 
+                id="text-input" 
+                placeholder="Escribe tu mensaje de cumpleaños para Nicole..."
+                maxlength="200"
+                rows="4"
+            ></textarea>
+            <div class="modal-actions">
+                <button id="cancel-text-btn" class="btn btn-secondary">Cancelar</button>
+                <button id="confirm-text-btn" class="btn btn-primary">Agregar</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Notificaciones -->
+    <div id="notification-container"></div>
+
+    <script src="https://unpkg.com/peerjs@1.5.2/dist/peerjs.min.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>
